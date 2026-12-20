@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Calico Desktop Pet</title>
+  <style>
+    body {
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 0 20px 60px;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      color: #1f242d;
+      background: #faf8f5;
+    }
+    h1 { color: #9e5f2b; margin-bottom: 4px; }
+    h2 { margin-top: 28px; color: #2b221d; border-bottom: 1px solid #e6dfd3; padding-bottom: 6px; }
+    .meta { color: #64748b; font-size: 14px; margin-bottom: 24px; }
+    .box {
+      background: #fff;
+      border: 1px solid #e6dfd3;
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy — Calico Desktop Pet</h1>
+  <div class="meta">Effective Date / Tanggal Berlaku: 20 December 2026</div>
+
+  <div class="box">
+    <strong>Ringkasan / Summary:</strong> Calico Desktop Pet berjalan <strong>100% lokal (offline)</strong> di perangkat kamu. Kami <strong>tidak mengumpulkan, menyimpan, menjual, atau mengirim data pribadi apa pun</strong> ke server eksternal.
+  </div>
+
+  <h2>1. Data Collection (Pengumpulan Data)</h2>
+  <p>
+    Calico Desktop Pet does <strong>not</strong> collect, store, transmit, or share any personal information, analytics, crash logs, advertising IDs, or usage telemetry. There are no third-party tracking SDKs and no ads.
+  </p>
+
+  <h2>2. Local Desktop Activity Signals (Windows Version)</h2>
+  <p>
+    On Windows, to let the virtual cat naturally react to what you are doing (for example, falling asleep when your desktop is idle or playing when your cursor moves quickly), the app reads standard local OS signals strictly in memory:
+  </p>
+  <ul>
+    <li>System idle duration (<code>GetLastInputInfo</code>)</li>
+    <li>Cursor position &amp; speed (<code>GetCursorPos</code>)</li>
+    <li>Foreground app category (<code>GetForegroundWindow</code>)</li>
+    <li>CPU load percentage (<code>GetSystemTimes</code>)</li>
+  </ul>
+  <p>
+    All of these signals are processed <strong>strictly in temporary RAM on your device</strong> to select cat animations. Nothing is ever written to disk, logged, or sent over the internet.
+  </p>
+
+  <h2>3. Children's Privacy</h2>
+  <p>
+    Because Calico Desktop Pet collects zero personal data from anyone, it is safe for all ages.
+  </p>
+
+  <h2>4. Contact (Kontak Developer)</h2>
+  <p>
+    If you have questions regarding this Privacy Policy, please contact the developer at:
+    <strong>support@example.com</strong> <em>(ganti dengan email developer Bos sebelum publish)</em>.
+  </p>
+</body>
+</html>

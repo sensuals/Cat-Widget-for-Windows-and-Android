@@ -1,0 +1,28 @@
+{
+  "name": "calico-desktop-pet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fluffy Calico Desktop Widget for Windows — Tauri v2 + 60fps HTML5 Canvas",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "tauri:build:win": "tauri build --target x86_64-pc-windows-msvc",
+    "tauri:android:init": "tauri android init",
+    "tauri:android:dev": "tauri android dev",
+    "tauri:android:aab": "tauri android build --aab",
+    "tauri:android:apk": "tauri android build --apk"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.2.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.2.7",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.6"
+  }
+}

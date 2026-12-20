@@ -1,0 +1,63 @@
+name: Build Store Releases (Windows MSIX & Android AAB)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+      - name: Install dependencies & build Windows installers (.msi / .exe)
+        run: |
+          npm ci
+          npm run tauri:build:win
+      - name: Pack unsigned MSIX for Microsoft Store
+        shell: pwsh
+        run: |
+          .\scripts\build-msix.ps1 -Version "1.0.0.0"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-store-packages
+          path: |
+            dist-msix/*.msix
+            src-tauri/target/x86_64-pc-windows-msvc/release/bundle/msi/*.msi
+            src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe
+
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+      - name: Install Android NDK
+        run: sdkmanager "ndk;26.3.11579264"
+      - name: Build Android AAB for Google Play Store
+        env:
+          NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/26.3.11579264
+        run: |
+          npm ci
+          npm run tauri:android:init
+          npm run tauri:android:aab
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-play-store-aab
+          path: src-tauri/gen/android/app/build/outputs/bundle/**/*.aab

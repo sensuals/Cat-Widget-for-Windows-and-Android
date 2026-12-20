@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-msix/
+src-tauri/target/
+src-tauri/gen/android/keystore.properties
+*.jks
+*.keystore
+*.pfx
+*.msix
+.DS_Store
+Thumbs.db
