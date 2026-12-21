@@ -24,7 +24,7 @@ jobs:
       - name: Pack unsigned MSIX for Microsoft Store
         shell: pwsh
         run: |
-          .\scripts\build-msix.ps1 -Version "1.0.0.0"
+          .\scripts\build-msix.ps1 -SkipBuild -Version "1.0.0.0"
       - uses: actions/upload-artifact@v4
         with:
           name: windows-store-packages
@@ -44,20 +44,26 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: android-actions/setup-android@v3
       - uses: dtolnay/rust-toolchain@stable
         with:
-          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
-      - name: Install Android NDK
-        run: sdkmanager "ndk;26.3.11579264"
-      - name: Build Android AAB for Google Play Store
-        env:
-          NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/26.3.11579264
+          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
+      - name: Configure pre-installed Android SDK & NDK
+        run: |
+          echo "ANDROID_HOME=${ANDROID_HOME:-/usr/local/lib/android/sdk}" >> $GITHUB_ENV
+          NDK_DIR="${ANDROID_NDK_LATEST_HOME:-}"
+          if [ -z "$NDK_DIR" ] || [ ! -d "$NDK_DIR" ]; then
+            NDK_DIR="$(ls -d /usr/local/lib/android/sdk/ndk/* 2>/dev/null | sort -V | tail -n 1)"
+          fi
+          echo "NDK_HOME=$NDK_DIR" >> $GITHUB_ENV
+          echo "Using ANDROID_HOME=${ANDROID_HOME:-/usr/local/lib/android/sdk} and NDK_HOME=$NDK_DIR"
+      - name: Build Android AAB & APK for Google Play Store
         run: |
           npm ci
-          npm run tauri:android:init
-          npm run tauri:android:aab
+          npx tauri android init --ci
+          npx tauri android build --aab --apk
       - uses: actions/upload-artifact@v4
         with:
-          name: android-play-store-aab
-          path: src-tauri/gen/android/app/build/outputs/bundle/**/*.aab
+          name: android-play-store-packages
+          path: |
+            src-tauri/gen/android/app/build/outputs/bundle/**/*.aab
+            src-tauri/gen/android/app/build/outputs/apk/universal/release/*.apk
